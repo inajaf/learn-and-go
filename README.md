@@ -1,18 +1,124 @@
 # 🎓 Learn and Go
 
-This project will teach you how to write microservices in Go correctly.  
-Each module is a separate folder with code, explanations and working tests.
+This course teaches production Go through small, runnable modules. Each module
+has the same shape: explanation, code, tests, practice, and a checkpoint.
 
-**Target audience:** Middle → Senior Go-developer.  
-**Approach:** theory + code + tests + “as in production”.
+**Target audience:** Go developers who want to move from "I can write Go" to
+"I can design, test, ship, and operate Go services."
 
-If you prefer diagrams before details, start with [`VISUAL_GUIDE.md`](VISUAL_GUIDE.md). It shows the course path, request flow, layer boundaries, communication choices, and a few compact code shapes.
+**Course promise:** by the end you should be able to build a service with clear
+interfaces, DTO boundaries, HTTP/gRPC APIs, async messaging, database access,
+production failure handling, and tests that prove the important behavior.
 
-If a module feels too dense, use [`STUDY_GUIDE.md`](STUDY_GUIDE.md). It gives every module a simple explanation, first files to read, a small practice task, and a checkpoint.
+Start here:
+
+1. Read this README for the path.
+2. Open [`VISUAL_GUIDE.md`](VISUAL_GUIDE.md) for the mental model.
+3. Use [`STUDY_GUIDE.md`](STUDY_GUIDE.md) while studying each module.
+4. Run the tests and complete the practice task before moving on.
+
+Do not only read. Top Go developers build a feedback loop: read the idea, run
+the code, break one thing, fix it, and explain the tradeoff.
+
+---
+
+## 🧭 How to use this course
+
+For every module, follow this loop:
+
+1. **Skim the README** to understand the problem the module solves.
+2. **Read the files listed in the study guide** in order.
+3. **Run the module tests** before changing anything.
+4. **Make the practice change** from the study guide.
+5. **Run tests again**, then run `go test ./...` when the change touches shared ideas.
+6. **Explain the checkpoint** in your own words.
+
+Move on only when you can answer:
+
+- What boundary does this module protect?
+- What failure mode does it handle?
+- How would I test this without the real external dependency?
+- What would change in production compared with the in-memory example?
+
+---
+
+## 🧱 Senior Go Developer Path
+
+The folder numbers show when modules were added. The table below is the
+recommended learning order.
+
+| Step | Modules | Skill you are building | Done when you can |
+|------|---------|------------------------|-------------------|
+| 1 | `11_pointers/` | Go memory basics | Explain `&`, `*`, pointer receivers, nil pointers, and optional fields |
+| 2 | `01_interfaces/` | Dependency boundaries | Replace storage, logging, or messaging without changing business logic |
+| 3 | `14_error_handling/` | Meaningful failure design | Wrap errors, match them with `errors.Is/As`, and map them at the edge |
+| 4 | `02_dto/` | Data shape discipline | Keep request, domain, persistence, and response models separate |
+| 5 | `12_http_api/` | HTTP service edge | Build handlers that decode, validate, call service, map errors, and encode |
+| 6 | `13_production_patterns/` | Operability | Add context, config, structured logs, retry, circuit breaker, and shutdown |
+| 7 | `03_grpc/` | Typed internal APIs | Design a proto contract, implement handlers, use interceptors, test with bufconn |
+| 8 | `04_messaging/` | Async workflows | Publish events, consume idempotently, and handle poison messages with a DLQ |
+| 9 | `05_unit_testing/` | Fast behavior tests | Use table tests, fakes, spies, mocks, benchmarks, and golden files |
+| 10 | `06_integration_testing/` | Real-component confidence | Isolate state, manage setup/teardown, and test components together |
+| 11 | `15_concurrency_patterns/` | Controlled parallelism | Use worker pools, fan-out/fan-in, errgroup, rate limiting, and semaphores |
+| 12 | `08_communication_patterns/` | Architecture decisions | Choose REST, gRPC, Kafka, RabbitMQ, or NATS for a real scenario and defend it |
+| 13 | `07_capstone/` | Service assembly | Trace a feature across DTO, service, repository, publisher, and tests |
+| 14 | `09_complete_demo/` | System wiring | Explain sync inventory checks, async subscribers, and dependency injection |
+| 15 | `10_database/` | Persistence | Use migrations, transactions, optimistic locking, health checks, and sqlx |
+
+---
+
+## 🏁 Definition of Done for the whole course
+
+You are not done when every README has been read. You are done when you can:
+
+- Design interfaces from the consumer side.
+- Keep business logic independent from HTTP, gRPC, Kafka, and Postgres.
+- Pass `context.Context` through service boundaries and cancel work correctly.
+- Return errors that machines can classify and humans can debug.
+- Choose sync vs async communication based on product needs and failure modes.
+- Write unit, integration, transport, and system tests at the right level.
+- Add logging, configuration, retry, circuit breaker, and graceful shutdown.
+- Explain how the service behaves when a dependency is slow, down, duplicated, or returns invalid data.
+
+### Graduation challenge
+
+After Module 15, extend the capstone or complete demo with one real feature:
+
+1. Add `CancelOrder(ctx, orderID)` to the service.
+2. Map domain errors to HTTP and gRPC responses.
+3. Publish an `order.cancelled` event.
+4. Make the event consumer idempotent.
+5. Add unit tests, transport tests, and one integration/system test.
+6. Run `go test ./... -race`.
+
+If you can make that change without breaking boundaries, duplicating business
+logic in handlers, or hiding errors as strings, you understand the core of this
+course.
+
+---
+
+## ⚙️ Commands you will use constantly
+
+```bash
+# Run all modules
+go test ./... -v
+
+# Run one module
+go test ./12_http_api/... -v
+
+# Run with race detector before trusting concurrency changes
+go test ./... -race -v
+
+# Launch the complete demo
+go run ./09_complete_demo/cmd/main.go
+```
 
 ---
 
 ## 🗺️ Learning Map
+
+This is a topic map, not the study order. Use **Senior Go Developer Path**
+above when progressing through the course.
 
 ### Basics (foundation)
 
@@ -37,7 +143,7 @@ If a module feels too dense, use [`STUDY_GUIDE.md`](STUDY_GUIDE.md). It gives ev
 | 5 | `05_unit_testing/`        | Unit tests with mocks | Manual mocks, testify mocks, dependency isolation |
 | 6 | `06_integration_testing/` | Integration tests     | testify/suite, setup/teardown, state isolation    |
 
-### Production patterns ⭐ NEW
+### Production patterns
 
 | # | Folder                       | Topic                   | What will you study                                                      |
 |---|------------------------------|-------------------------|--------------------------------------------------------------------------|
@@ -58,7 +164,7 @@ If a module feels too dense, use [`STUDY_GUIDE.md`](STUDY_GUIDE.md). It gives ev
 
 ## 🔀 Module relationship map
 
-This is a relationship map, not a strict sequence. Use **Study order** below for the recommended learning path.
+This is a relationship map, not a strict sequence. Use **Senior Go Developer Path** above for the recommended learning path.
 
 ```mermaid
 flowchart TD
@@ -121,7 +227,7 @@ flowchart TD
 ## 🚀 Run all tests
 
 ```bash
-# All modules (except DB):
+# All modules:
 go test ./... -v
 
 # With race detector (recommended):
@@ -140,32 +246,18 @@ go run ./09_complete_demo/cmd/main.go
 
 ---
 
-## 📚 Study order
+## 📚 Faster paths
 
-### Path 1: From scratch (recommended)
+Use the full path if you are serious about becoming strong across the whole
+backend service lifecycle. Use a faster path only when you already understand
+the skipped modules well enough to explain their checkpoints.
 
-1. **`11_pointers/`** - if you are not sure about pointers
-2. **`01_interfaces/`** - foundation. Without understanding interfaces you can't go any further.
-3. **`14_error_handling/`** ⭐ — error patterns (sentinel → custom → behavioral)
-4. **`02_dto/`** - why you can’t use one structure everywhere
-5. **`13_production_patterns/`** ⭐ — context.Context, slog, config, retry, circuit breaker
-6. **`12_http_api/`** ⭐ — handlers, middleware, JSON errors
-7. **`03_grpc/`** - synchronous communication between services
-8. **`04_messaging/`** - asynchronous communication, idempotency, DLQ
-9. **`05_unit_testing/`** - how to test without real dependencies
-10. **`06_integration_testing/`** - how to test with real components
-11. **`15_concurrency_patterns/`** ⭐ — worker pool, fan-out, rate limiter
-12. **`08_communication_patterns/`** — Saga, Outbox, CQRS
-13. **`07_capstone/`** - all together in one service
-14. **`09_complete_demo/`** - a launchable system of several services
-15. **`10_database/`** - PostgreSQL, sqlx, migrations
-
-### Path 2: Quick start (already know Go)
-
-1. `13_production_patterns/` → `12_http_api/` → `14_error_handling/` → `15_concurrency_patterns/`
-
-> In each README, first there is **theory**, then **code**, then **tests**.  
-> `// 👉` comments in the code explain key decisions.
+| Path | Use when | Modules |
+|------|----------|---------|
+| Full course | You want the complete senior-track progression | Follow the 15-step path above |
+| Service builder | You need to build HTTP services now | `01_interfaces/` -> `14_error_handling/` -> `02_dto/` -> `12_http_api/` -> `13_production_patterns/` -> `05_unit_testing/` |
+| Distributed systems | You already know HTTP and testing | `03_grpc/` -> `04_messaging/` -> `08_communication_patterns/` -> `09_complete_demo/` |
+| Reliability | You want production hardening | `13_production_patterns/` -> `15_concurrency_patterns/` -> `06_integration_testing/` -> `10_database/` |
 
 ---
 
@@ -212,6 +304,6 @@ In production - real Postgres/Kafka/gRPC clients.
 
 ## 📋 Prerequisites
 
-- Go 1.22+ (for HTTP pattern routing)
+- Go 1.26+ (the repo uses Go 1.26 and includes the new `new(expr)` pointer material)
 - Docker (for modules 06, 10)
 - Basic understanding of Go (variables, functions, structures, goroutines)
