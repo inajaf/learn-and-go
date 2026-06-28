@@ -12,10 +12,10 @@ production failure handling, and tests that prove the important behavior.
 
 Start here:
 
-1. Read this README for the path.
-2. Open [`VISUAL_GUIDE.md`](VISUAL_GUIDE.md) for the mental model.
-3. Use [`STUDY_GUIDE.md`](STUDY_GUIDE.md) while studying each module.
-4. Run the tests and complete the practice task before moving on.
+1. Open [`course-reader/index.html`](course-reader/index.html) in a browser.
+2. Follow the in-browser module pages from middle-level service ownership to senior and architect-level decisions.
+3. Use the linked practice files only when a lesson asks you to change code.
+4. Run the tests and complete the proof checklist before moving on.
 
 Do not only read. Top Go developers build a feedback loop: read the idea, run
 the code, break one thing, fix it, and explain the tradeoff.
@@ -24,14 +24,14 @@ the code, break one thing, fix it, and explain the tradeoff.
 
 ## 🧭 How to use this course
 
-For every module, follow this loop:
+The browser reader is the course. For every module, follow this loop:
 
-1. **Skim the README** to understand the problem the module solves.
-2. **Read the files listed in the study guide** in order.
-3. **Run the module tests** before changing anything.
-4. **Make the practice change** from the study guide.
-5. **Run tests again**, then run `go test ./...` when the change touches shared ideas.
-6. **Explain the checkpoint** in your own words.
+1. Read the in-browser lesson.
+2. Compare the simple and production examples.
+3. Run the relevant tests before changing anything.
+4. Make the practice change in code.
+5. Run tests again, then run `go test ./...` when the change touches shared ideas.
+6. Complete the in-browser proof checklist.
 
 Move on only when you can answer:
 
@@ -147,7 +147,7 @@ above when progressing through the course.
 
 | # | Folder                       | Topic                   | What will you study                                                      |
 |---|------------------------------|-------------------------|--------------------------------------------------------------------------|
-| 12 | `12_http_api/`               | **HTTP API**            | net/http 1.22+, handlers, middleware, JSON errors, httptest             |
+| 12 | `12_http_api/`               | **HTTP API**            | modern net/http ServeMux, handlers, middleware, JSON errors, httptest   |
 | 13 | `13_production_patterns/`    | **Production Patterns** | context.Context, graceful shutdown, slog, config, retry, circuit breaker|
 | 14 | `14_error_handling/`         | **Error Handling**      | Custom types, behavioral errors, wrapping, errors.Join, error mapping   |
 | 15 | `15_concurrency_patterns/`   | **Concurrency**         | Worker pool, fan-out, errgroup, rate limiter, semaphore, pipeline       |
@@ -254,7 +254,7 @@ the skipped modules well enough to explain their checkpoints.
 
 | Path | Use when | Modules |
 |------|----------|---------|
-| Full course | You want the complete senior-track progression | Follow the 15-step path above |
+| Full course | You want the complete middle-to-staff progression | Open `course-reader/index.html` and follow the browser path |
 | Service builder | You need to build HTTP services now | `01_interfaces/` -> `14_error_handling/` -> `02_dto/` -> `12_http_api/` -> `13_production_patterns/` -> `05_unit_testing/` |
 | Distributed systems | You already know HTTP and testing | `03_grpc/` -> `04_messaging/` -> `08_communication_patterns/` -> `09_complete_demo/` |
 | Reliability | You want production hardening | `13_production_patterns/` -> `15_concurrency_patterns/` -> `06_integration_testing/` -> `10_database/` |
